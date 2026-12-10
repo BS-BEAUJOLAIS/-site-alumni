@@ -1,0 +1,72 @@
+# Espace administrateur (Decap CMS). Connexion par e-mail + mot de passe via Netlify Identity.
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: "Mise à jour du contenu du site"
+
+locale: fr
+site_url: /
+display_url: /
+logo_url: /logo-clair.png
+media_folder: images
+public_folder: /images
+
+collections:
+  - name: site
+    label: Contenu du site
+    editor: { preview: false }
+    files:
+      - name: contenu
+        label: Infos du site (annonce, infos pratiques, agenda, LinkedIn)
+        file: contenu.json
+        fields:
+          - label: Bandeau d'annonce
+            name: annonce
+            widget: object
+            fields:
+              - { label: "Afficher le bandeau", name: actif, widget: boolean, default: false }
+              - { label: "Texte de l'annonce", name: texte, widget: string, required: false }
+          - { label: "Phrase d'accroche", name: accroche, widget: text }
+          - label: LinkedIn
+            name: linkedin
+            widget: object
+            fields:
+              - { label: "Lien du groupe ou de la page LinkedIn (https://…)", name: url, widget: string, pattern: ['^https://', "Le lien doit commencer par https://"] }
+              - { label: "Texte de l'appel à rejoindre", name: texte, widget: text }
+          - { label: "Adresse (une ligne par retour à la ligne)", name: adresse, widget: text }
+          - { label: "Horaires", name: horaires, widget: text }
+          - { label: "Accès et stationnement", name: acces, widget: text }
+          - label: Contact
+            name: contact
+            widget: object
+            fields:
+              - { label: "E-mail", name: email, widget: string, required: false }
+              - { label: "Téléphone", name: tel, widget: string, required: false }
+              - { label: "Interlocuteur (nom, fonction)", name: nom, widget: string, required: false }
+          - label: Liens
+            name: reseaux
+            widget: object
+            fields:
+              - { label: "Site de l'école", name: site, widget: string, required: false }
+              - { label: "Facebook", name: facebook, widget: string, required: false }
+              - { label: "Instagram", name: instagram, widget: string, required: false }
+          - label: Bon à savoir
+            name: infos
+            widget: list
+            required: false
+            summary: "{{fields.titre}}"
+            fields:
+              - { label: "Titre", name: titre, widget: string }
+              - { label: "Texte", name: texte, widget: text }
+          - label: Agenda (les dates passées disparaissent du site)
+            name: evenements
+            widget: list
+            required: false
+            summary: "{{fields.date}} · {{fields.titre}}"
+            fields:
+              - { label: "Date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, picker_utc: true }
+              - { label: "Heure", name: heure, widget: string, required: false, hint: "Ex. : 18h30" }
+              - { label: "Titre", name: titre, widget: string }
+              - { label: "Lieu", name: lieu, widget: string, required: false }
+              - { label: "Description", name: texte, widget: text, required: false }

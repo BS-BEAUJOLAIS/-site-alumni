@@ -1,0 +1,19 @@
+{
+  "accroche": "Le réseau des anciens élèves de CSND à Limas : se retrouver, s'entraider et partager les opportunités.",
+  "annonce": { "actif": false, "texte": "" },
+  "linkedin": {
+    "url": "https://www.linkedin.com/school/business-school-by-csnd/",
+    "texte": "Offres, événements, nouvelles des promotions : retrouvez le réseau des anciens sur LinkedIn et restez en contact avec l'école."
+  },
+  "adresse": "Campus du Beaujolais\n96 rue Henri Depagneux\n69400 Limas",
+  "horaires": "Horaires à compléter",
+  "acces": "Accès et stationnement à compléter",
+  "contact": { "email": "", "tel": "04 81 15 01 40", "nom": "" },
+  "reseaux": {
+    "site": "https://www.bs-beaujolais.fr/",
+    "facebook": "https://www.facebook.com/BusinessSchoolByCSND",
+    "instagram": "https://www.instagram.com/businesschool_bycsnd/"
+  },
+  "infos": [],
+  "evenements": []
+}
