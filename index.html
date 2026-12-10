@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alumni Business School by CSND</title>
+<meta name="description" content="Le réseau des anciens élèves de la Business School by CSND à Limas : infos pratiques, agenda et groupe LinkedIn.">
+<link rel="icon" href="/logo-clair.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: accueillant, sobre, institutionnel : une école qui garde le lien avec ses anciens.
+   IDEA: le "filet" du logo (traits bleu clair ponctués de points bleu vif) structure la page comme une signalétique.
+   PICTURE: bandeau clair blanc vers bleu ciel avec un réseau de points reliés (les alumni) et la carte du prochain rendez-vous.
+   COLOUR and TYPE: bleu pétrole dominant, bleu clair en soutien, bleu vif en accent (pas de vert) ; Montserrat comme le logo.
+   LAYOUT: en-tête, hero clair, infos pratiques en grille, agenda à grandes dates, bande LinkedIn, pied de page ; espace admin dans /admin (Decap CMS). */
+:root{color-scheme:light;--bg:#ffffff;--soft:#f0f9fd;--ink:#0d2a35;--mut:#4b6470;--pet:#00677f;--blu:#7fd3f7;--acc:#00a3e0;--sky:#e4f5fc;--line:#d3e6ee}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+a{color:var(--pet)}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;color:var(--pet)}
+h3{font-size:18px;font-weight:700}
+.filet{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.filet::before,.filet::after{content:"";height:5px;border-radius:3px;background:var(--blu);flex:0 0 40px}
+.filet::after{flex:1}
+.filet h2{display:flex;align-items:center;gap:14px}
+.filet h2::before,.filet h2::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.li{background:var(--pet);color:#fff}.btn.li:hover{background:#00556a}
+.btn.gh{border-color:var(--pet);color:var(--pet);background:#fff}.btn.gh:hover{background:var(--sky)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.li svg{width:20px;height:20px}
+header{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:blur(6px);padding:8px max(5vw,16px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header img{height:52px;width:auto;display:block}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto;align-items:center}
+nav a{color:var(--pet);text-decoration:none;font-weight:600;font-size:15px;padding:10px 2px}
+nav a:hover{color:var(--acc)}
+.annonce{background:var(--pet);color:#fff;font-weight:600;padding:12px max(5vw,16px);text-align:center}
+.hero{background:linear-gradient(160deg,#ffffff 0%,var(--sky) 100%);color:var(--ink);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative}
+.hero p.lead{font-size:18px;color:var(--mut);max-width:34em;margin:20px 0 28px}
+.hero h1{color:var(--pet)}.loc{margin:0 0 12px;font-weight:700;color:var(--acc);font-size:15px}.hero h1 span{color:var(--acc)}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.net{position:absolute;inset:0;width:100%;height:100%;opacity:.8;pointer-events:none}
+.next{background:#fff;border:1px solid var(--line);border-top:6px solid var(--acc);border-radius:18px;padding:26px;box-shadow:0 20px 44px #00677f1f}
+.next small{color:var(--acc);font-weight:700;font-size:14px}
+.date{display:flex;gap:18px;align-items:center;margin:14px 0}
+.date b{font-size:44px;line-height:1;font-weight:800;color:var(--pet)}
+.date span{font-weight:700;color:var(--mut);line-height:1.2;text-transform:capitalize}
+.next h3{font-size:22px;margin-bottom:6px;color:var(--ink)}
+.next p{margin:0;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.card{background:var(--soft);border-radius:16px;padding:24px;border:1px solid var(--line)}
+.card .ic{width:44px;height:44px;border-radius:50%;background:var(--pet);display:grid;place-items:center;margin-bottom:14px}
+.card .ic svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.card p{margin:8px 0 0;white-space:pre-line;color:var(--mut)}
+.card a{font-weight:600;overflow-wrap:anywhere}
+.bon{margin-top:18px}
+.agenda{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.agenda li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.agenda .d b{display:block;font-size:46px;font-weight:800;line-height:1;color:var(--pet)}
+.agenda .d span{font-weight:700;color:var(--mut);text-transform:capitalize;white-space:nowrap}
+.agenda .meta{color:var(--pet);font-weight:600;font-size:15px;margin:6px 0}
+.agenda p{margin:0;color:var(--mut)}
+.agenda li.empty{display:block;color:var(--mut);padding:20px 0}
+.join{background:var(--sky);color:var(--ink)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:28px;align-items:center}
+.join h2{color:var(--pet)}.join p{font-size:18px;margin:14px 0 0;max-width:40em}
+footer{background:var(--soft);color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer img{height:64px;width:auto}.soc{display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--pet);font-weight:600}
+.lock{color:var(--mut)}
+@media(max-width:820px){.hero .wrap,.join .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header img{height:40px}nav{margin-left:0;width:100%}.agenda li{grid-template-columns:76px minmax(0,1fr);gap:14px}.agenda .d b{font-size:34px}.date b{font-size:36px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.net *{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="site">
+<header><div class="wrap">
+  <a href="#accueil" aria-label="Accueil"><img src="logo-clair.png" alt="Alumni Business School by CSND"></a>
+  <nav aria-label="Navigation principale"><a href="#infos">Infos pratiques</a><a href="#agenda">Agenda</a><a href="#contact">Contact</a><a href="#rejoindre">Rejoindre</a></nav>
+</div></header>
+<div class="annonce" id="annonce" hidden></div>
+<section class="hero band" id="accueil">
+  <svg class="net" id="net" aria-hidden="true"></svg>
+  <div class="wrap">
+    <div>
+      <p class="loc">Lyon Nord • Beaujolais • Val de Saône</p>
+      <h1>Alumni Business School <span>by CSND</span></h1>
+      <p class="lead" id="accroche"></p>
+      <div class="cta">
+        <a class="btn li" id="liHero" href="#rejoindre" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg>Rejoindre le groupe LinkedIn</a>
+        <a class="btn gh" href="#infos">Infos pratiques</a>
+      </div>
+    </div>
+    <div class="next" id="next"></div>
+  </div>
+</section>
+
+<section class="band" id="infos"><div class="wrap">
+  <div class="filet"><h2>Infos pratiques</h2></div>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Adresse</h3><p id="adresse"></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Horaires</h3><p id="horaires"></p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17h2l2-6h10l2 6h2M5 17v3M19 17v3M7 17h10"/><circle cx="8" cy="14.5" r=".5"/><circle cx="16" cy="14.5" r=".5"/></svg></div><h3>Accès et stationnement</h3><p id="acces"></p></div>
+  </div>
+  <div class="grid bon" id="bon"></div>
+</div></section>
+
+<section class="band" id="agenda" style="background:var(--soft)"><div class="wrap">
+  <div class="filet"><h2>Prochains rendez-vous</h2></div>
+  <ul class="agenda" id="liste"></ul>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="filet"><h2>Contact</h2></div>
+  <div class="grid" id="contacts"></div>
+</div></section>
+
+<section class="band join" id="rejoindre"><div class="wrap">
+  <div><h2>Rejoignez le réseau sur LinkedIn</h2><p id="liTexte"></p></div>
+  <a class="btn li" id="liBand" href="#" target="_blank" rel="noopener">Rejoindre le groupe</a>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <img src="logo-clair.png" alt="Alumni Business School by CSND">
+  <div><span id="footAdr"></span></div>
+  <div class="soc" id="soc"></div>
+  <a href="/admin/" id="lienAdmin">Espace administrateur</a>
+</div></footer>
+</div>
+
+<script>
+{
+const DEF={maj:0,accroche:"Le réseau des anciens élèves de CSND à Limas : se retrouver, s'entraider et partager les opportunités.",
+annonce:{actif:false,texte:""},
+linkedin:{url:"https://www.linkedin.com/school/business-school-by-csnd/",texte:"Offres, événements, nouvelles des promotions : retrouvez le réseau des anciens sur LinkedIn et restez en contact avec l'école."},
+adresse:"Campus du Beaujolais\n96 rue Henri Depagneux\n69400 Limas",horaires:"Horaires à compléter",acces:"Accès et stationnement à compléter",
+contact:{email:"",tel:"04 81 15 01 40",nom:""},reseaux:{facebook:"https://www.facebook.com/BusinessSchoolByCSND",instagram:"https://www.instagram.com/businesschool_bycsnd/",site:"https://www.bs-beaujolais.fr/"},evenements:[],infos:[]};
+let data=structuredClone(DEF);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>/^https:\/\//i.test(u||'');
+const pd=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const futurs=()=>(data.evenements||[]).filter(e=>{const d=pd(e.date);return d&&d>=today()}).sort((a,b)=>a.date<b.date?-1:1);
+const mois=d=>d.toLocaleDateString('fr-FR',{month:'long'}),jour=d=>d.toLocaleDateString('fr-FR',{weekday:'long'});
+
+function render(){
+  $('accroche').textContent=data.accroche||'';
+  const a=$('annonce');a.hidden=!(data.annonce?.actif&&data.annonce.texte);a.textContent=data.annonce?.texte||'';
+  const li=okUrl(data.linkedin?.url)?data.linkedin.url:'';
+  for(const id of ['liHero','liBand']){const e=$(id);if(li){e.href=li;e.target='_blank'}else{e.href='#rejoindre';e.removeAttribute('target')}}
+  $('liTexte').textContent=data.linkedin?.texte||'';
+  $('adresse').textContent=data.adresse||'';$('horaires').textContent=data.horaires||'';$('acces').textContent=data.acces||'';
+  $('footAdr').textContent=(data.adresse||'').replace(/\n/g,' · ');
+  $('bon').innerHTML=(data.infos||[]).filter(i=>i.titre||i.texte).map(i=>`<div class="card"><h3>${esc(i.titre)}</h3><p>${esc(i.texte)}</p></div>`).join('');
+  const f=futurs();
+  $('liste').innerHTML=f.length?f.map(e=>{const d=pd(e.date);return `<li><div class="d"><b>${d.getDate()}</b><span>${esc(mois(d))} ${d.getFullYear()}</span></div><div><h3>${esc(e.titre)}</h3><div class="meta">${esc(jour(d))}${e.heure?' · '+esc(e.heure):''}${e.lieu?' · '+esc(e.lieu):''}</div><p>${esc(e.texte)}</p></div></li>`}).join(''):'<li class="empty">Aucun rendez-vous programmé pour le moment. Suivez le groupe LinkedIn pour être prévenu des prochaines dates.</li>';
+  const n=f[0];
+  $('next').innerHTML=n?(()=>{const d=pd(n.date);return `<small>Prochain rendez-vous</small><div class="date"><b>${d.getDate()}</b><span>${esc(mois(d))}<br>${esc(jour(d))}${n.heure?' · '+esc(n.heure):''}</span></div><h3>${esc(n.titre)}</h3><p>${esc(n.lieu)}</p>`})():`<small>Prochain rendez-vous</small><h3 style="margin-top:12px">Les prochaines dates arrivent bientôt</h3><p>Elles seront annoncées ici et sur le groupe LinkedIn.</p>`;
+  const c=data.contact||{},cs=[];
+  if(c.email)cs.push(`<div class="card"><h3>E-mail</h3><p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p></div>`);
+  if(c.tel)cs.push(`<div class="card"><h3>Téléphone</h3><p><a href="tel:${esc(c.tel.replace(/\s/g,''))}">${esc(c.tel)}</a></p></div>`);
+  if(c.nom)cs.push(`<div class="card"><h3>Votre interlocuteur</h3><p>${esc(c.nom)}</p></div>`);
+  cs.push(`<div class="card"><h3>LinkedIn</h3><p>${li?`<a href="${esc(li)}" target="_blank" rel="noopener">Rejoindre le réseau</a>`:'Lien du groupe à venir'}</p></div>`);
+  $('contacts').innerHTML=cs.join('');
+  const r=data.reseaux||{};$('soc').innerHTML=[['site','Site de l’école'],['facebook','Facebook'],['instagram','Instagram']].filter(([k])=>okUrl(r[k])).map(([k,n])=>`<a href="${esc(r[k])}" target="_blank" rel="noopener">${n}</a>`).join('')+(li?`<a href="${esc(li)}" target="_blank" rel="noopener">LinkedIn</a>`:'');
+}
+
+/* réseau décoratif */
+const net=$('net');
+const drawNet=()=>{const W=net.clientWidth,H=net.clientHeight;if(!W)return;let s=7,r=()=>(s=(s*9301+49297)%233280)/233280;const p=[];for(let i=0;i<26;i++)p.push([r()*W,r()*H]);let o='';
+ p.forEach((a,i)=>p.slice(i+1).forEach(b=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<W/5)o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#7fd3f7" stroke-opacity=".55"/>`}));
+ p.forEach((a,i)=>o+=`<circle cx="${a[0]}" cy="${a[1]}" r="${i%5?3:5}" fill="${i%5?'#7fd3f7':'#00a3e0'}" fill-opacity="${i%5?.5:.9}"/>`);net.innerHTML=o};
+const roNet=new ResizeObserver(drawNet);roNet.observe(net);
+
+function load(){fetch('/contenu.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j){data={...structuredClone(DEF),...j};render()}}).catch(()=>{})}
+render();load();
+/* redirection des invitations / mots de passe oubliés vers l'espace admin */
+if(/(invite|recovery|confirmation)_token=/.test(location.hash))location.replace('/admin/'+location.hash);
+}
+</script>
+</body>
+</html>
